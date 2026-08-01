@@ -1,0 +1,49 @@
+#United atoms parameters (taken from J. Chem. Phys. 117, 5465–5479 (2002) and Macromolecules 2006, 39, 12, 4207–4216)
+#Parameters converted to Lammps metal units
+
+atom_types:
+    CU:
+        element: 'C'
+        charge: 0
+        mass: 14.011
+        epsilon: 0.00393
+        sigma: 3.95
+        bond: 'CU'
+
+bond_types:
+    style: 'harmonic'
+    params:
+        CU: 
+            CU:
+                d: 1.54
+                k: 12.9
+                id: 'CU-CU'
+
+angle_types:
+    style: 'harmonic'
+    params:
+        CU:
+            CU:
+                CU:
+                    a: 114
+                    k: 2.67
+                    id: 'CU-CU-CU'
+
+
+dihedral_types:
+    style: 'nharmonic'
+    params:
+        CU:
+            CU:
+                CU:
+                    CU:
+                        c0: 0.08552
+                        c1: 0.18199
+                        c2: -0.02589
+                        c3: -0.30861
+                        c4: 0.19027
+                        c5: 0.16797
+                        c6: -0.38354
+                        c7: -0.14832
+                        c8: 0.24068
+                        id: 'CU-CU-CU-CU'

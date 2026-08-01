@@ -1,0 +1,79 @@
+#General Parameters
+general:
+    working_dir_name: 'test_acelearner'    #Name of the working directory
+    initial_iteration: 0                          #Starting iteration, set 0 to start from scratch, otherwise chose last full iteration to continue
+    max_iterations: 1                             #Final iteration
+    test_simulations: 40                          #Number of test simulations for which the potential is tested
+    n_select_al: 40                               #Maximum number of extrapolative structures to include into training set per iteration
+    n_mols: [1]                                   #Number of molecules in initial iteration (only used for initial_iteration=0)
+    
+    max_force: 50                                 #Maximum force in eV/Angstroem that is included in the data set
+    max_energy: 1.0                               #Maximum energy in eV that is included in the data set
+
+    lammps: 'lmp'                                 #Name and path to lammps executable
+    waiting_time_lmp: 120                         #Maximum time to wait for Lammps simulations to finish before continuing # in minutes
+    waiting_time_ace: 4                           #Maximum time to wait for fitting the potential before continuing #in hours
+    
+    sim_time_lmp: int(waiting_time_lmp - 1)
+    iter_add_chain: [30, 40, 50] 
+    n_add_chain: [2, 4, 8]
+#Parameters for initial reference simulation to fit first potential
+initialisation: 
+    box_length: 50.1
+    freq_outputs: 1000
+    n_runs: 2000000
+    v_temp: 430
+    timestep: 0.0005
+    cutoff: 10.0
+    mol_path: 'mol.txt'
+    seed: 42
+    smiles: 'CCCCCCCC'
+    overlap: 1.5
+
+#Parameters for pacemaker
+pace: 
+    name: 'sim'
+    particles: ['C', 'H']
+    radbase: 'SBessel'
+    cut_off: 5.0
+    rcut: 5.0
+    nradmax_by_orders: [15, 3]
+    lmax_by_orders: [0, 2]
+    kappa: 0.95
+    L1: 1e-9
+    L2': 1e-9
+    r_in': 0.8
+    delta_in': 0.2
+    fit_cycles': 1
+    fs_parameters': [1,1]
+    ndensity: 1
+    test_size: 0.05
+    mode: 'continue'
+    ladder_step: 15
+    ladder_type: 'body_order'
+    initial_potential: None
+    max_iter: 1000
+    max_functions: 700
+
+#Parameters for test simulations
+simulation:
+    box_length: 50.1
+    n_mols: 1
+    freq_outputs: 10
+    n_runs: 100000
+    v_temp: 430
+    timestep: 0.0005
+    cutoff: 10.0
+    mol_path: 'mol.txt'
+    pot_file: 'output_potential.yaml'
+    asi_file: 'output_potential.asi'
+    freq_outputs_gamma: 1
+    write_gamma: 1
+    stop_gamma: 1.5
+    seed: 42
+    overlap: 1.5
+
+
+
+
+                

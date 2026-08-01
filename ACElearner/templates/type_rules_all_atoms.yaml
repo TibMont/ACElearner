@@ -1,0 +1,49 @@
+#Definition of atom type rules for all-atoms
+
+H:
+- match: {C: 1}
+  check_neighbor:                 # look at the C this H is bonded to
+    element: C
+    index: 0
+    sub_rules:
+      - match: {O: ">0"}         # C has at least one O neighbor
+        check_any_neighbor:       # do any of those O's carry an H?
+          element: O
+          condition: {H: ">0"}
+          if_true:  HC
+          if_false: HE
+      - match: {O: 0}            # C has no O neighbors
+        assign: HC
+
+- match: {O: 1}
+  assign: HO
+
+C:
+# --- no O neighbours ---
+- match: {O: 0, C: 0, H: 4}
+  assign: CH4
+- match: {O: 0, C: 1, H: 3}
+  assign: CH3
+- match: {O: 0, C: 2, H: 2}
+  assign: CH2
+- match: {O: 0, C: 3, H: 1}
+  assign: CH1
+- match: {O: 0, C: 4, H: 0}
+  assign: CH0
+
+# --- one O neighbour ---
+- match: {O: 1}
+  check_neighbor:
+    element: O
+    index: 0
+    sub_rules:
+      - match: {H: 1}
+        assign: CO
+      - match: {C: 2}
+        assign: CE2
+
+O:
+- match: {H: 1}
+  assign: OH
+- match: {C: 2}
+  assign: OE

@@ -1,0 +1,7 @@
+#Definition of atom type rules for united-atoms
+
+C:
+- match: {C: 1, O: 0}
+  assign: CU
+- match: {C: 2, O: 0}
+  assign: CU

@@ -1,0 +1,133 @@
+#General Parameters
+general:
+    #Initial setup of active learning
+    working_dir_name: 'complete_run'              #Name of the working directory
+    initial_iteration: 0                          #Starting iteration, set 0 to start from scratch, otherwise chose last full iteration to continue
+    max_iterations: 35                            #Final iteration
+    test_simulations: 100                         #Number of test simulations for which the potential is tested
+    n_select_al: 20                               #Maximum number of extrapolative structures to include into training set per iteration
+    n_mols: [1]                                   #Number of molecules in initial iteration (only used for initial_iteration=0)
+    temps: [430]                                  #Temperatures of molecules (only used for initial_iteration=0)
+
+    use_random_coords: False                      #Wheter to use random coordinates for creating RDKIT molecule structures
+    perform_volume_scan: False                    #Wheter to perform volume scans
+    random_state: 42                              #Random state for reproducibility
+
+    #Addition of chains and atom mapping
+    iter_add_chain: [20, 25, 30]                  #After which iteration to add additional chains
+    n_add_chain: [2, 4, 8]                        #The number of chains in test simulations after iter_add_chain iterations
+    mapping: 'None'                               #Mapping from Lammps atom types to actual atom types, if None it is infered 
+
+    #Energy and force cutoffs for fitting PACE
+    max_force: 50                                 #Maximum force in eV/Angstroem that is included in the data set
+    max_energy: 1.0                               #Maximum energy in eV that is included in the data set
+    n_final_potentials: 1                         #Number of potentials with different inital seed fitted in the last AL iteration
+
+    #Maximum waiting times
+    waiting_time_lmp: 120                         #Maximum time to wait for Lammps simulations to finish before continuing # in minutes
+    waiting_time_ace: 4                           #Maximum time to wait for fitting the potential before continuing #in hours
+    
+    #Configurations and files
+    gpaw: False                                   #Wheter to use GPAW
+    force_field_file: 'None'                      #Define a force field file, if None a default force field is used
+    atom_type_rules: 'None'                       #Define atom type assignment rules, if None default rules are used
+    slurm_config: 'None'                          #Configuration file for slurm
+    lammps: 'lmp'                                 #Name and path to lammps executable
+
+#Parameters for initial reference simulation to fit first potential
+initialisation:                                  
+    box_length: 20.1                              #Box length in simulation for creating initial test set
+    freq_outputs: 20000                           #Output frequence in steps in initial simulation
+    n_runs: 2000000                               #Number of steps
+    v_temp: 630                                   #Temperature
+    timestep: 0.0005                              #Timestep in fs
+    cutoff: 12.0                                  #Cutoff radius in Angstrom for LJ potential and short-ranged Coulomb interactions
+    mol_path: 'mol.txt'                           #Name of molecule template
+    seed: 42                                      #Random seed for reproducibility
+    smiles: 'CCCCCCCC'                            #SMILES string of initial molecule
+    overlap: 1.5                                  #Overlap for randomly placing molecules in initial simulation box
+    dispersion_corr: False                        #Apply pppm like long-ranged corrections for r^(-6) scaling potentials
+    charge_interactions: 'long-range'             #Apply charge interactions or not, if yes, also long-range interactions are accounted for
+    force_field: 'all-atoms'                      #Whether to use all-atom or united-atom simulations
+
+#Parameters for pacemaker
+pace: 
+    name: 'sim'                                   #Naming (no further meaning)
+    particles: ['C', 'H']                         #Atom types used in simulations and for which potential needs to be fitted
+    radbase: 'SBessel'                            #Radial basis function type
+    cut_off: 7.0                                  #Cutoff for fitting a potential
+    rcut: 7.0                                     #Cutoff for fitting a potential, should be the same as above
+    nradmax_by_orders: [15, 3]                    #Basis function definition for ACE potential
+    lmax_by_orders: [0, 2]                        #Basis function definition for ACE potential
+    kappa: 0.95                                   #Loss function weighting Energy vs Forces (0: Energy only, 1: Forces only)
+    L1: 1e-9                                      #L1-Regularization in Loss function
+    L2': 1e-9                                     #L2-Regularization in Loss function
+    r_in': 0.8                                    #Inner cutoff-radius
+    delta_in': 0.2                                #Smooth interpolation range for inner cutoff radius
+    fit_cycles': 1                                #Number of tries to fit the potential
+    fs_parameters': [1,1]                         #Non-linearity: Finnis-Sinclair type embedding. [1,1] means linear ACE
+    ndensity: 1                                   #Corresponding to fs_parameters
+    test_size: 0.05                               #Fraction of structures to use for testing
+    mode: 'continue'                              #Mode of fitting: continue or ladder
+    ladder_step: 15                               #If mode ladder is used, define when to extend basis functions
+    ladder_type: 'body_order'                     #Type of basis function extension in ladder mode
+    initial_potential: None                       #Name of an initial potential in mode continue. If None, fit a new potential from scratch
+    max_iter: 1000                                #Maximum number of optimization steps for the potential
+    max_functions: 700                            #Maximum number of basis functions per element
+    seed: 42
+    test_set_name: 'None'
+
+#Test different simulation setups
+#If None is given, default values from below are used
+simulation_scan: 
+    v_temps: 'None'                               #Provide a list of different temperatures here. Test simulations are performed at these T.
+    smiles: 'None'                                #Provide a list of different SMILES strings here. Test simulations are performed for different
+                                                  #molecules
+    test_simulation_weighting: True               #If True: extrapolated structures are selected from each of the above setups individually
+                                                  #from each setup n_select_al structures are selected.
+
+#Parameters for test simulations
+simulation:
+    box_length: 20.1                              #Box length in test simulations. For now, this is fixed. If more molecules are added
+                                                  #this means that also the density is increased, which should increase transferability
+    n_mols: 1                                     #Number of molecules in the test simulation
+                                                  #CAUTION: For restarts, this might be adjusted
+    freq_outputs: 100                             #Output frequency in steps
+    n_runs: 100000                                #Number of steps
+    v_temp: 630                                   #Default temperature. Can be overwritten by simulation_scan['v_temps']
+    timestep: 0.0005                              #Timestep in fs
+    cutoff: 12.0                                  #Cutoff radius for LJ and Coulomb interactions used during initial equilibration
+    mol_path: 'mol.txt'                           #Name of molecule template
+    pot_file: 'output_potential.yaml'             #Default name of the potential .yaml file from pacemaker
+    asi_file: 'output_potential.asi'              #Default name of the potential .asi file from pacemaker
+    freq_outputs_gamma: 1                         #Frequency for output of extrapolated structures
+    write_gamma: 2.0                              #Minimum value of extrapolation grade for which to output a structure
+    stop_gamma: 2.5                               #Maximum value of extrapolation grade. When this is exceeded, the simulation is stopped
+    seed: 42                                      #Random seed for reproducibility
+    overlap: 1.5                                  #Overlap for randomly placing molecules in simulation box
+    dispersion_corr: False                        #Apply pppm like long-ranged corrections for r^(-6) scaling potentials
+    charge_interactions: 'long-range'             #Apply charge interactions or not, if yes, also long-range interactions are accounted for
+    force_field: 'all-atoms'                      #Whether to use all-atom or united-atom simulations
+
+#Optional setting when using volume scans
+volume_scan: 
+    volume_scan_mode: 'interval'                  #Volume scan mode: 'interval' performs volume scans at each iteration
+                                                  # 'final' performs volume scan after finishing Active Learning
+    volume_scan_steps: -1                         #Perform volume scan every volume_scan_steps iterations, -1 means every step
+    n_structures: 2                               #Number of extrapolated structures to select for the volume scan
+    n_data_points: 11                             #Number of data points for each volume scan. E.g. 11 means use 11 different volumes.
+    scaling_range: [0.95, 1.2]                    #Scale the box size by factors between min and max
+    bond_numbers: [[1,6], [6,6]]                  #Automatic bond identification: Provide list of lists with scheme [atom1, atom2]
+                                                  #where a bond between atom1 and atom2 should exist
+    bond_cutoffs: [1.8, 1.8]                      #Cutoff radius for each bond type corresponding to bond_numbers
+
+#Notes on GPAW
+#Optional setting when using GPAW
+#CAUTION: Additional adjustment may needed 
+#Currently one needs to edit 'run_gpaw.py' file in source directory
+#Defaults for GPAW are: PBE functional with Plane wave cutoff of 700 eV, using 4x4x4 kpoints
+#Usage of LIBXC for other functionals is possible
+gpaw:
+    waiting_time: 10                              #Waiting time for gpaw calculations
+
+                

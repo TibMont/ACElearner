@@ -1,0 +1,259 @@
+#OPLS-AA parameters (taken from GROMACS oplsaa.ff)
+#unit conversion from GROMACS units to Lammps metal units
+
+#atom types
+atom_types:
+    CE2:
+      element: C
+      bond: CT
+      charge: 0.14
+      epsilon: 0.00287
+      mass: 12.011
+      sigma: 3.5
+    CH0:
+      element: C
+      bond: CT
+      charge: 0.0
+      epsilon: 0.00287
+      mass: 12.011
+      sigma: 3.5
+    CH1:
+      element: C
+      bond: CT
+      charge: -0.06
+      epsilon: 0.00287
+      mass: 12.011
+      sigma: 3.5
+    CH2:
+      element: C
+      bond: CT
+      charge: -0.12
+      epsilon: 0.00287
+      mass: 12.011
+      sigma: 3.5
+    CH3:
+      element: C
+      bond: CT
+      charge: -0.18
+      epsilon: 0.00287
+      mass: 12.011
+      sigma: 3.5
+    CH4:
+      element: C
+      bond: CT
+      charge: -0.24
+      epsilon: 0.00287
+      mass: 12.011
+      sigma: 3.5
+    CO:
+      element: C
+      bond: CT
+      charge: 0.145
+      epsilon: 0.00287
+      mass: 12.011
+      sigma: 3.5
+    HC:
+      element: H
+      bond: HC
+      charge: 0.06
+      epsilon: 0.00131
+      mass: 1.00784
+      sigma: 2.5
+    HE:
+      element: H
+      bond: HC
+      charge: 0.03
+      epsilon: 0.00131
+      mass: 1.00784
+      sigma: 2.5
+    HO:
+      element: H
+      bond: HO
+      charge: 0.418
+      epsilon: 0.0
+      mass: 1.00784
+      sigma: 0.0
+    OE:
+      element: O
+      bond: OS
+      charge: -0.4
+      epsilon: 0.00609
+      mass: 15.999
+      sigma: 2.9
+    OH:
+      element: O
+      bond: OH
+      charge: -0.683
+      epsilon: 0.0074
+      mass: 15.999
+      sigma: 3.12
+
+#bond types
+bond_types:
+    style: harmonic
+    params:
+      CT:
+        CT:
+          d: 1.529
+          id: CT-CT
+          k: 11.66164
+        HC:
+          d: 1.09
+          id: CT-HC
+          k: 14.79462
+        OH:
+          d: 1.41
+          id: CT-OH
+          k: 13.92435
+        OS:
+          d: 1.41
+          id: CT-OS
+          k: 13.92435
+      OH:
+        HO:
+          d: 0.945
+          id: OH-HO
+          k: 24.06302
+
+#angle types
+angle_types:
+    style: harmonic
+    params:
+      CT:
+        CT:
+          CT:
+            a: 112.7
+            id: CT-CT-CT
+            k: 2.539
+          OH:
+            a: 109.5
+            id: CT-CT-OH
+            k: 2.17568
+          OS:
+            a: 109.5
+            id: CT-CT-OS
+            k: 2.17568
+        OH:
+          HO:
+            a: 108.5
+            id: CT-OH-HO
+            k: 2.39324
+        OS:
+          CT:
+            a: 109.5
+            id: CT-OS-CT
+            k: 2.610816
+      HC:
+        CT:
+          CT:
+            a: 110.7
+            id: HC-CT-CT
+            k: 1.63176
+          HC:
+            a: 107.8
+            id: HC-CT-HC
+            k: 1.43595
+          OH:
+            a: 109.5
+            id: HC-CT-OH
+            k: 1.522976
+          OS:
+            a: 109.5
+            id: HC-CT-OS
+            k: 1.522976
+
+dihedral_types:
+    style: fourier
+    params:
+      CT:
+        CT:
+          CT:
+            CT:
+              c1: 0.01523
+              c2: -0.00761
+              c3: 0.001088
+              c4: -0.008703
+              id: CT-CT-CT-CT
+            OH:
+              c1: 0.01495
+              c2: 0.00302
+              c3: 0.01088
+              c4: -0.02885
+              id: CT-CT-CT-OH
+            OS:
+              c1: 0.01495
+              c2: 0.00302
+              c3: 0.01088
+              c4: -0.02885
+              id: CT-CT-CT-OS
+          OH:
+            HO:
+              c1: -0.00231
+              c2: 0.01993
+              c3: 0.00376
+              c4: -0.02141
+              id: CT-CT-OH-HO
+          OS:
+            CT:
+              c1: 0.00892
+              c2: 0.0148
+              c3: 0.00544
+              c4: -0.02916
+              id: CT-CT-OS-CT
+      HC:
+        CT:
+          CT:
+            CT:
+              c1: 0.00326
+              c2: 0.00979
+              c3: 0.0
+              c4: -0.0131
+              id: HC-CT-CT-CT
+            HC:
+              c1: 0.00326
+              c2: 0.00979
+              c3: 0.0
+              c4: -0.0131
+              id: HC-CT-CT-HC
+            OH:
+              c1: 0.00509
+              c2: 0.01527
+              c3: 0.0
+              c4: -0.02037
+              id: HC-CT-CT-OH
+            OS:
+              c1: 0.00509
+              c2: 0.01527
+              c3: 0.0
+              c4: -0.02037
+              id: HC-CT-CT-OS
+          OH:
+            HO:
+              c1: 0.0049
+              c2: 0.01469
+              c3: 0.0
+              c4: -0.01958
+              id: HC-CT-OH-HO
+          OS:
+            CT:
+              c1: 0.00827
+              c2: 0.0248
+              c3: 0.0
+              c4: -0.03307
+              id: HC-CT-OS-CT
+      OS:
+        CT:
+          CT:
+            OH:
+              c1: 0.04699
+              c2: -0.04699
+              c3: 0.0
+              c4: 0.0
+              id: OS-CT-CT-OH
+            OS:
+              c1: -0.005983
+              c2: 0.005983
+              c3: 0.0
+              c4: 0.0
+              id: OS-CT-CT-OS
+

@@ -1,0 +1,77 @@
+# Slurm setup file
+# You can setup the slurm files matching your system requirements as follows
+# sbatch_options: General slurm SBATCH options
+# setup_commands: Custom commands to configure your system, e.g. load modules
+# execution_lines: executed commands which must match the progam name
+# Available progams are: "pace" (pacemaker), "lammps" (standard lammps used for reference calculations), 
+# "gpaw" (GPAW for DFT calculations), "lammps_kokkos" (kokkos enabled lammps version, used for production runs with fitted potentials)
+
+# IMPORTANT: Lines with placeholders are mandatory. 
+# Placeholders are replaced later by the ACElearner program with actual executable and file names
+
+# Default options applied for all slurm scripts
+defaults:
+    sbatch_options:
+    - '--nodes=1'
+    - '--job-name={job_name}'
+    setup_commands:
+
+# Options applied only for pacemaker
+pace:
+    sbatch_options:
+    - '--partition=short'
+    - '--ntasks-per-node=16'
+    - '--cpus-per-task=2'
+    - '--mem=80G'
+    - '--time=24:00:00'
+    setup_commands:
+    - ''
+    execution_lines: 
+    - 'pacemaker {input_file}' #Do not change
+    - 'pace_activeset -d fitting_data_info.pckl.gzip output_potential.yaml' #Do not change
+
+# Options applied only for lammps calculations
+lammps:
+    sbatch_options:
+    - '--partition=short'
+    - '--ntasks-per-node=1'
+    - '--cpus-per-task=2'
+    - '--mem=2G'
+    - '--time=02:00:00'
+    setup_commands:
+    - ''
+    execution_lines: 
+    - '{lmp_file} -sf omp -in {input_file}' #Change only lammps options like -sf
+
+# Options applied only for GPAW
+gpaw:
+    sbatch_options:
+    - '--partition=short'
+    - '--ntasks-per-node=8'
+    - '--cpus-per-task=2'
+    - '--mem=64G'
+    - '--time=8:00:00'
+    - '--constraint=znver4'
+    setup_commands:
+    - 'export OMP_NUM_THREADS=1'
+    - 'eval "$(conda shell.bash hook)"'
+    - 'conda activate gpaw_mpi_baloo'
+    execution_lines:
+    - 'gpaw -P 8 python {input_file}' # Do not change
+
+# Options applied only for lammps with Kokkos (used for GPU simulations)
+lammps_kokkos:
+    sbatch_options:
+    - '--partition=gpu'
+    - '--ntasks-per-node={gpu_number}'
+    - '--cpus-per-task=2'
+    - '--mem=8G'
+    - '--time=24:00:00'
+    - '--gres=gpu:{gpu_type}{gpu_number}'
+    setup_commands:
+    - 'export OMP_PROC_BIND=spread'
+    - 'export OMP_PLACES=threads'
+    - 'eval "$(conda shell.bash hook)"'
+    - 'conda activate pyiron'
+    execution_lines:
+    - 'mpirun -np {gpu_number} {lmp_file} -k on g {gpu_number} -sf kk -in {input_file}' #Change only lammps kokkos options
